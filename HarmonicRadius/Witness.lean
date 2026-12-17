@@ -1,7 +1,10 @@
-import Std
+module
+
+public import Std
 
 /-! A finite counterexample computed by kernel reduction. Vertices are
 0,...,n-1 and undirected edges are stored once, smaller endpoint first. -/
+@[expose] public section
 namespace HarmonicRadius
 
 structure Graph where

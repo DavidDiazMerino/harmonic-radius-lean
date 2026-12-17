@@ -1,7 +1,10 @@
-import Std
+module
 
-/-! Arithmetic part of the subcubic bound. The graph-to-profile translation,
-including the spanning-tree and cycle arguments, is proved in the note. -/
+public import Std
+
+/-! Alternative numerical proof from the earlier spanning-tree hypotheses.
+The main theorem in Theorem.lean is independent of this file. -/
+@[expose] public section
 namespace HarmonicRadius
 
 /-- Counts of vertices of degrees 1, 2, 3 and of edges by endpoint degrees.
@@ -36,7 +39,7 @@ theorem deficit (p : Profile) (h : p.Incidence) :
   omega
 
 /-- Here r is radius, c = n - 2r, u is the maximum leaf count of a
-spanning tree, and k is the cycle rank. Each field is justified in NOTE.md. -/
+spanning tree, and k is the cycle rank. See the first version of the note at commit bdd9d6f. -/
 structure Conditions (p : Profile) (r c u k : Nat) : Prop extends p.Incidence where
   size : p.order = 2*r + c
   branching : 1 ≤ p.t

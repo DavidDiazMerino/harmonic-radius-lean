@@ -6,7 +6,7 @@
 
 Ilić [asks in Section 6](https://arxiv.org/pdf/2612.21083#page=10) whether the harmonic index of a connected graph is at least its radius, except for paths of even order at least four. This working note gives a proof for subcubic graphs. It also examines a strict inequality in [Deng, Tang and Zhang, Theorem 3.2](https://doi.org/10.2298/FIL1506369D).
 
-For finite simple connected graphs of maximum degree **exactly three**, the proposed bound is
+For finite simple connected graphs of maximum degree **exactly three**, Lean 4 verifies the following bound.
 
 $$
 H(G) - r \ge \max\left\{\frac{1}{15}, \frac{2(n-2r)-3}{10}\right\}.
@@ -16,41 +16,45 @@ The smallest gap is attained by taking a path on $2r$ vertices and adding one le
 
 ## What is verified?
 
-| Claim | Evidence |
-| --- | --- |
-| The explicit graph is a branching tree with radius 2 and harmonic index 31/15 | [Lean kernel computation and refutation](HarmonicRadius/Witness.lean) using a finite edge-list model |
-| The counting conditions imply the bounds and the equality profile | [Lean theorems](HarmonicRadius/Profile.lean) over natural numbers, with all conditions explicit |
-| Every graph in the class meets those conditions, and the equality profile determines the tree | [Written proof](NOTE.md), including [Karpov’s spanning-tree theorem](https://arxiv.org/abs/1205.5163). This step still needs formalization. |
-| Finite check through order 14 | [358,891 connected subcubic graphs](experiments/counts.txt) up to isomorphism, including 358,865 of maximum degree exactly three |
+The main result is [HarmonicRadius.subcubic](HarmonicRadius/Theorem.lean). It starts with a finite simple connected Mathlib graph, all degrees at most three and some vertex of degree three. Its conclusion uses the rational harmonic index and Mathlib’s radius. Both inequalities and the equivalence for equality are checked end to end.
 
-**Status.** AI-assisted working note. No peer review or priority claim. Results for larger maximum degree are outside its scope. The model assistance and antecedents are described in the note. Corrections and earlier references are welcome via issues.
+| File | Role |
+| --- | --- |
+| [Center](HarmonicRadius/Center.lean) | Bound radius using connected dominating sets and a refinement for triangles. |
+| [Growth](HarmonicRadius/Growth.lean) | Grow a dominating set greedily, counting degree-three vertices and leaves. This replaces the earlier appeal to Karpov. |
+| [Count](HarmonicRadius/Count.lean) | Sum exact edge contributions and rule out smaller gaps. |
+| [Equality](HarmonicRadius/Equality.lean) | Prove equality iff the graph is an odd-order tree with just one cubic vertex and exactly two leaves adjacent to it. |
+| [Theorem](HarmonicRadius/Theorem.lean) | Convert integer arithmetic to the original rational inequality. |
+| [Witness](HarmonicRadius/Witness.lean) | Separate kernel computation for the five-vertex counterexample in a finite edge-list model. |
+
+[Profile](HarmonicRadius/Profile.lean) preserves an earlier conditional calculation for comparison. The main proof does not import it. The direct computation for the remaining paths and cycles of maximum degree below three is given in the note.
+
+**Status.** AI-assisted working note. No peer review or priority claim. Corrections and earlier references are welcome via issues.
 
 ## Reproduce
 
-With Lean 4.37.0 on PATH (or elan respecting the toolchain file), run these commands from the repository root.
+With Lean 4.37.0 on PATH (or elan respecting the toolchain file), run the following from the repository root.
 
 ```sh
+./fetch-cache.sh
 ./verify.sh
 ```
 
-This builds the library from Lean’s standard distribution, prints the axioms of all six results, and checks that two intentionally incorrect variants fail. There are no Mathlib or external theorem dependencies in the Lean code. The graph arguments listed above remain outside it.
+The first command downloads the relevant dependencies of the pinned Mathlib release. The second builds the library, prints the axioms of seven results and checks three deliberately false variants. The only axioms reported are propext, Classical.choice and Quot.sound.
 
-With Python 3 and nauty installed, run the following to reproduce the enumeration. Set GENG to the path of geng if your distribution uses that name.
+## Computational checks
+
+With Python 3, a C++17 compiler and nauty installed, run the following. Set GENG to the path of geng if your distribution uses that name.
 
 ```sh
 ./experiments/run.sh 14 > /tmp/harmonic-counts.txt
 diff -u experiments/counts.txt /tmp/harmonic-counts.txt
+./experiments/degree4.sh 12 > /tmp/degree4.txt
+diff -u experiments/degree4.txt /tmp/degree4.txt
 ```
 
-The Python checker reads graph6, computes eccentricities by breadth-first search, and scales H by 60 for exact integer comparisons. It checks both structural restrictions in Section 4, both lower bounds and the shape of every equality case. CI repeats the search through order 12. To regenerate the PDF, run `python3 render.py` with ReportLab and DejaVu fonts available.
+The [subcubic enumeration](experiments/counts.txt) covers 358,891 connected graphs up to isomorphism through order 14, including 358,865 of maximum degree exactly three. CI repeats this check through order 12.
 
-## Finding another problem
+**Open follow-up.** The [degree-four search](experiments/degree4.txt) tested 7,616,447 connected graphs of maximum degree exactly four through order 12. The least gap observed was 1/5. Every tie was an even-order tree with a degree-four vertex, three arms of length one and one longer arm. The [checker](experiments/degree4.cpp) tests the lower bound and both directions of this proposed equality criterion using exact integer arithmetic. This is finite evidence only.
 
-1. Read the questions at the end of a recent paper. Extract a single quantified statement, including degenerate cases and exceptions.
-2. Search by equivalent formulations and extremal examples. A bound for fixed diameter can imply a bound phrased in terms of radius.
-3. Enumerate small cases using exact arithmetic. Save minimal counterexamples, all ties and the smallest positive gaps.
-4. Isolate a proof obligation that Lean can express. A concrete witness can be checked directly. For an infinite family, identify the structural lemmas and the algebra they feed into.
-5. Check every assumption against the original problem, inspect axioms and mutate the conclusion. Record which steps still rely on written arguments.
-6. Publish code, sources, unsuccessful checks and limitations alongside the result. Independent review and a priority search are separate tasks.
-
-A concrete follow-up is to test how the deficit argument changes for maximum degree four. The extra edge types change the weights and the leaf estimate. Look first for a counterexample to the same constant before trying to prove a generalization.
+To regenerate the PDF from the note, run `python3 render.py` with ReportLab and DejaVu fonts available.

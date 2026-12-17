@@ -1,0 +1,9 @@
+order checked minimum_gap minimizers graph6
+5 11 3/5 1 D?{
+6 49 1/5 1 E?bo
+7 289 17/35 1 F?B@w
+8 1735 1/5 1 G?AEBo
+9 11676 13/30 1 H??CF?]
+10 87669 1/5 1 I??CE@_N?
+11 733811 13/30 1 J???CB?[?]?
+12 6781207 1/5 1 K???CB?W@_Bo
