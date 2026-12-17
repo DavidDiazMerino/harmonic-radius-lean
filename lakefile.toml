@@ -1,0 +1,6 @@
+name = "harmonicRadius"
+version = "0.1.0"
+defaultTargets = ["HarmonicRadius"]
+
+[[lean_lib]]
+name = "HarmonicRadius"
