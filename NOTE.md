@@ -22,43 +22,47 @@ The strict inequality for H in Deng, Tang and Zhang [2, Theorem 3.2] therefore f
 
 In every larger example in the theorem, extending the long arm by two edges increases H and the radius by one each. The same tree shape occurs in [2] and in recent work on the Randić gap [4].
 
-## 3. Counting leaves and edges
+## 3. A connected dominating set
 
-Let l, d and t count vertices of degrees one, two and three. Write e(i,j) for the number of edges of type ij, with i ≤ j. There are no edges of type 11. Let k be the cycle rank, the number of edges minus n plus one. Summing degrees gives t + 2 = l + 2k.
+Let l and t count the leaves and degree-three vertices. Call the latter branches. Let m be the minimum number of branch neighbors at a branch. We will prove
 
-Let u be the largest number of leaves in a spanning tree. The original leaves persist. A star centered at a vertex of degree three extends to a spanning tree with at least three leaves. In a tree attaining u, a longest path contains at most two leaves, so its diameter is at most n − u + 1. The tree radius is the ceiling of half its diameter and dominates r. Consequently 2r − 1 ≤ n − u + 1. Karpov’s Theorem 1 [3] gives the last bound below.
+> c ≥ 1,     l ≤ c + 2,     t + l ≤ 4c + m.
 
-> 3 ≤ u ≤ c + 2,     l ≤ u,     l + t + 6 ≤ 4u.
+**Radius lemma.** If S is connected and dominates G, then 2r ≤ |S| + 2. A spanning tree on S has diameter at most |S| − 1. Its center covers S within ⌊|S|/2⌋ steps, and one more step reaches the rest of G.
 
-In particular c ≥ 1. Charge 30 units per vertex, split equally among its incident edges. Subtract the contribution of each edge to 60H. The remainders for types 12, 13, 22, 23 and 33 are respectively 5, 10, 0, 1 and 0. Thus, writing D = 30n − 60H,
+If S contains a triangle, then 2r ≤ |S| + 1. Start a forest on S with the three triangle vertices as roots and attach the remaining vertices one at a time to an earlier neighbor. Set k = ⌊(|S| − 1)/2⌋. If all heights are below k, any root covers S within k. Otherwise take a longest downward path, of length h ≥ k, and move h − k steps from its root along it. A descendant of the chosen point lies within k. For another vertex of that tree the distance is at most h − k plus the number of vertices off the path in that tree. For either other tree allow one more edge across the triangle. Excluding the two other roots leaves at most |S| − h − 3 spare vertices. Thus even the latter distance is at most |S| − k − 2 ≤ k.
 
-> D = 5e₁₂ + 10e₁₃ + e₂₃ = 5l + 4e₁₃ + 3t − 2e₃₃.
+## 4. Growing the set
 
-Since e₁₃ ≤ l, we obtain D ≤ 6l + 3(l + t) ≤ 18c + 18. Hence 60(H − r) = 30c − D ≥ 12c − 18. For c ≥ 2 this is at least 6. Only c = 1 needs further analysis.
+Start S at a branch attaining m. Let U consist of S and its neighbors. While U misses vertices, add to S a vertex v in U with a neighbor outside U. Prefer a vertex bringing in at least two fresh neighbors whenever possible. Connectivity ensures a move. Every added vertex has a neighbor in S and one outside U, so S never contains a leaf.
 
-## 4. Two restrictions when c = 1
+Write u = |U| − |S|. Let z count nonleaves of U outside S with all neighbors already in U. Let b be one if a move bringing in two or more vertices is available, zero otherwise. The branch count T in U satisfies
 
-**First, a graph with three leaves must be a tree.** Here u = 3. Suppose the graph contains a cycle. Deleting a cycle edge incident to a degree-two vertex would create a fourth leaf in a connected spanning subgraph, which is impossible. Every vertex on a cycle therefore has degree three. Since l = 3 and l + t ≤ 6, the cycle must be a triangle using all three degree-three vertices. Each has one edge going out, and t + 2 = l + 2k gives k = 1. Thus the rest consists of three paths of lengths a ≥ b ≥ f ≥ 1 attached to the triangle.
+> T + 8 ≤ 3u + z + m + b.
 
-Put q = ⌈(a + b + 1)/2⌉. The point a − q steps from the triangle along the longest arm, or its base if a < q, has eccentricity at most q. Indeed q ≥ b + 1, and when a ≥ q the other tips are at distance at most a − q + 1 + b ≤ q. Hence c ≥ a + b + f + 3 − 2q ≥ f + 1 ≥ 2, a contradiction.
+Initially u = 3 and T = 1 + m. A move bringing in j ≥ 2 vertices raises 3u by 3(j − 1) ≥ j + 1, covering all new branches and any loss of b. The count z cannot decrease. A one-vertex move starts with b = 0. If the new vertex is a branch and b stays zero, it must have another old neighbor besides v. That neighbor was outside S and had only this fresh neighbor. It now increases z by at least one. This proves the invariant.
 
-**Second, if l ≥ 2 and k ≥ 2 then e₃₃ ≥ 3.** We still assume c = 1. If a cycle has a degree-two vertex, delete a cycle edge incident to it. The resulting connected graph has at least three leaves and cycle rank at least one. Its maximum degree is still three, since a connected graph of lower maximum degree cannot have three leaves. Its radius cannot decrease. Its new c is therefore at most one, and at least one by Section 3. This contradicts the first restriction. Every cycle edge thus has type 33, and there are at least three such edges.
+At termination U is the full vertex set, b = 0, and z = u − l. Hence t + l + 8 ≤ 4u + m. As u never decreased, 3 ≤ u ≤ c + 2 by the radius lemma. This proves the three bounds. If three branches form a triangle we can also start S at that triangle and grow it without leaves. The improved radius lemma then gives l ≤ c + 1.
 
-## 5. The remaining profiles and equality
+## 5. Counting the gap
 
-We now use l ≤ 3 and l + t ≤ 6 in the exact formula for D.
+Let p count leaves adjacent to branches, and A count ordered adjacent pairs of branches. Thus p ≤ l and A ≥ mt. Split 30 units at each vertex equally among its incident edges and subtract each edge’s contribution to 60H. The remainders for degree pairs 12, 13, 22, 23 and 33 are 5, 10, 0, 1 and 0. Counting incidences yields
 
-- If l ≤ 1, then D ≤ 6l + 3(l + t) ≤ 24.
-- If l = 2, then t = 2k ≤ 4. For k ≤ 1 we have D ≤ 18 + 3t ≤ 24. For k ≥ 2 the second restriction gives D ≤ 18 + 12 − 6 = 24.
-- If l = 3, the first restriction gives k = 0 and t = 1. Here e₃₃ = 0 and e₁₃ ≤ 2, since three adjacent leaves at the unique branch would give the four-vertex star, whereas n = 2r + 1 is odd. Thus D = 18 + 4e₁₃ ≤ 26.
+> D = 30n − 60H = 5l + 4p + 3t − A ≤ 6l + 12c + m(3 − t).
 
-In all cases with c = 1, 60(H − r) = 30 − D ≥ 4. Equality requires a tree with one branch vertex, two adjacent leaves and one remaining arm of length n − 3. Removing one of those two leaves gives exactly the path on 2r vertices. Section 2 proves the converse.
+Since t ≥ m + 1, the last term is nonpositive except possibly for m = 1 and t = 2. In that case D ≤ 9l + 4 ≤ 9c + 22 ≤ 18c + 18. Otherwise the same bound follows from l ≤ c + 2. Thus 60(H − r) ≥ 12c − 18, at least 6 when c ≥ 2.
+
+Suppose c = 1. If l ≤ 2 the display gives D ≤ 25. For l = 3 we have t = m + 1, and t is odd by the degree sum. If t = 3 the three branches form a triangle, contradicting l ≤ c + 1. Thus t = 1. The degree sum gives n − 1 edges, so G is a tree. The unique branch cannot have three adjacent leaves since n is odd. Hence D = 18 + 4p ≤ 26, with equality exactly when p = 2.
+
+This gives H − r ≥ 1/15. Equality requires an odd-order tree with a unique branch and two leaves adjacent to it. Its remaining arm is a path. Conversely, for that tree a longest path has n − 1 vertices, so r = (n − 1)/2 and D = 26. This gives equality.
 
 ## 6. Verification and scope
 
-Lean 4 checks the explicit five-vertex witness and the arithmetic implication from the profile conditions to the two bounds and equality profile. The graph arguments establishing those conditions and the translation back to trees are on paper. An independent enumeration checked all 358,891 connected subcubic graphs through order 14 up to isomorphism. The proof does not depend on that search.
+Lean 4 and Mathlib verify both bounds and the equality criterion from a finite connected simple graph of maximum degree exactly three. The theorem HarmonicRadius.subcubic uses the rational harmonic index and Mathlib’s radius. The proof uses the growth argument above in place of the earlier appeal to Karpov [3]. The five-vertex computation is separate.
 
-This AI-assisted working note has not undergone peer review. Codex developed the argument, formalization, experiments and text at the project owner’s request. Priority is unconfirmed. Graphs of maximum degree above three remain outside this result.
+Enumeration checked 358,891 connected subcubic graphs through order 14. In a separate search of 7,616,447 graphs of maximum degree exactly four through order 12, the smallest observed gap was 1/5. This last observation is conjectural beyond the search range.
+
+This working note has not undergone peer review. Codex developed the argument, formalization, experiments and text at the project owner’s request. Priority is unconfirmed.
 
 ## References
 
